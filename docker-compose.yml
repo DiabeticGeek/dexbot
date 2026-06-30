@@ -1,0 +1,21 @@
+services:
+  bot:
+    build: .
+    ports:
+      - "6500:6500"
+    env_file:
+      - .env
+    volumes:
+      - solbot_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "6501:6501"
+    depends_on:
+      - bot
+    restart: unless-stopped
+
+volumes:
+  solbot_data:
